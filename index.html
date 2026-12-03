@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Mega Game Store - Coin Mining & Plus System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #07090e;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #1e293b;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #38bdf8, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .balance-badge {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        /* Coin bosish tugmasi (Mining) */
+        .click-coin-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .click-coin-btn:active {
+            transform: scale(0.95);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.05);
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        /* Qulay Plus Banner */
+        .plus-banner {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid #8b5cf6;
+        }
+
+        .plus-banner h2 {
+            font-size: 26px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .plus-banner p {
+            color: #ddd6fe;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .plus-btn {
+            background: #fbbf24;
+            color: #0f172a;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .plus-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .item-img-container {
+            width: 100%;
+            height: 180px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #1f2937;
+            padding: 10px;
+        }
+
+        .item-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover .item-img {
+            transform: scale(1.08);
+        }
+
+        .item-body {
+            padding: 20px;
+        }
+
+        .item-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ec4899;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #f9fafb;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            height: 36px;
+            overflow: hidden;
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .buy-btn:hover {
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #111827;
+            border: 1px solid #374151;
+            padding: 35px;
+            border-radius: 16px;
+            width: 420px;
+            text-align: center;
+        }
+
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #1f2937;
+            border: 1px solid #4b5563;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .modal-content button {
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 22px;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        #adminPanel {
+            display: none;
+            background: #111827;
+            border: 1px solid #374151;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1f2937;
+            padding-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 24px;
+            color: #38bdf8;
+            margin-top: 5px;
+        }
+
+        .admin-action-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .pending-box {
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚡ NEXUS GAME STORE</div>
+        <div class="nav-right">
+            <div class="balance-badge">Balans: <span id="userCoins">0.0</span> Coin</div>
+            <!-- Tangani bosib 0.5 coin yig'ish -->
+            <button class="click-coin-btn" onclick="clickCoin()">🪙 +0.5 Coin</button>
+            <button class="admin-btn" onclick="openAdminLogin()">🔑 Admin Panel</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Rasmiy O'yin Valyutalari Do'koni</h1>
+            <p>Robux, PUBG UC, Free Fire Diamonds, CS2 va Dota 2 rasmiy elementlari</p>
+        </div>
+
+        <!-- Qulay Plus Banneri -->
+        <div class="plus-banner">
+            <h2>⭐ QULAY PLUS OBUNASI</h2>
+            <p>Narxi: <b>14,000 so'm</b> | 14,000 so'm to'lov chekini (screenshot) yuklang, admin 1 daqiqada tasdiqlaydi! Har <b>8 soniyada 100k Coin</b> beradi.</p>
+            <button class="plus-btn" onclick="openPlusModal()">Qulay Plus-ni Sotib Olish (Chek yuklash)</button>
+        </div>
+
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterItems('all')">Barchasi</button>
+            <button class="cat-btn" onclick="filterItems('roblox')">Roblox (Robux)</button>
+            <button class="cat-btn" onclick="filterItems('pubg')">PUBG Mobile (UC)</button>
+            <button class="cat-btn" onclick="filterItems('freefire')">Free Fire (Diamonds)</button>
+            <button class="cat-btn" onclick="filterItems('valve')">CS2 & Dota 2</button>
+        </div>
+
+        <div class="store-grid" id="storeContainer"></div>
+
+        <!-- Admin Paneli -->
+        <div id="adminPanel">
+            <div class="admin-header">
+                <h2>👑 Admin Boshqaruv Pulti</h2>
+                <button class="admin-btn" onclick="closeAdminPanel()">Chiqish</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <p>Kutilayotgan Cheklar</p>
+                    <h3 id="pendingCount" style="color:#fbbf24;">0 ta</h3>
+                </div>
+                <div class="stat-box">
+                    <p>Shanba Sovg'a Jamg'armasi</p>
+                    <h3 style="color:#fbbf24;">500,000 Coin</h3>
+                </div>
+                <div class="stat-box">
+                    <p>Tizim Holati</p>
+                    <h3 style="color:#10b981;">Himoyalangan</h3>
+                </div>
+            </div>
+
+            <div id="adminRequestsContainer">
+                <p style="color: #94a3b8;">Hozircha tasdiqlash uchun cheklar yo'q.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="admin-action-btn" onclick="triggerSaturdayRandomGiveaway()">🎁 Shanba Random 500k Sovg'ani Tarqatish (Top O'yinchilarga)</button>
+            </div>
+            <p style="color: #94a3b8; font-size: 14px; margin-top: 15px;">Admin paroli tasdiqlandi: <b>8990javohir</b></p>
+        </div>
+    </main>
+
+    <!-- Qulay Plus Chek Yuklash Modali -->
+    <div id="plusModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePlusModal()">&times;</span>
+            <h3 style="color:#a78bfa; margin-bottom:10px;">Qulay Plus To'lov Cheki</h3>
+            <p style="font-size:13px; color:#94a3b8; margin-bottom:15px;">14,000 so'm to'lov qiling va screenshot (rasm) yuklang. Admin 1 daqiq ichida tasdiqlaydi!</p>
+            <input type="text" id="plusUsername" placeholder="O'yinchi Username yoki ID...">
+            <input type="file" id="receiptFile" accept="image/*" style="background:transparent; border:none; color:#cbd5e1;">
+            <br><br>
+            <button style="background:#7c3aed;" onclick="submitPlusRequest()">Chekni Yuborish (1 Min Kutish)</button>
+        </div>
+    </div>
+
+    <!-- Kutilish Taymeri Modali (1 minut) -->
+    <div id="timerModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:#fbbf24; margin-bottom:15px;">⏳ Admin Tekshiruvi Ketmoqda</h3>
+            <p style="font-size:14px; color:#94a3b8; margin-bottom:15px;">Sizning chekingiz adminga yuborildi. Tasdiqlash uchun 1 minut vaqt beriladi...</p>
+            <h2 id="countdownTimer" style="font-size:36px; color:#38bdf8; margin-bottom:20px;">01:00</h2>
+            <p id="timerStatusText" style="font-size:13px; color:#10b981;">Admin qabul qilishi kutilmoqda...</p>
+        </div>
+    </div>
+
+    <!-- Sotib Olish Modali -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeBuyModal()">&times;</span>
+            <h3 id="modalItemTitle" style="color:#38bdf8; margin-bottom:10px;">Paket Nomi</h3>
+            <p id="modalItemPrice" style="color:#fbbf24; font-size:18px; font-weight:bold; margin-bottom:15px;"></p>
+            <input type="text" id="gameIdInput" placeholder="O'yin ID yoki Username kiriting...">
+            <br>
+            <button onclick="confirmPurchase()">Tasdiqlash</button>
+        </div>
+    </div>
+
+    <!-- Admin Parol Modali -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAdminLogin()">&times;</span>
+            <h3 style="color:#ef4444; margin-bottom:10px;">Admin Parolini Kiriting</h3>
+            <p style="font-size:13px; color:#94a3b8;">Maxsus parolni kiriting (8990javohir):</p>
+            <input type="password" id="adminPasswordInput" placeholder="Parol...">
+            <br>
+            <button style="background:#ef4444;" onclick="verifyAdminPassword()">Kirish</button>
+        </div>
+    </div>
+
+    <script>
+        let userBalance = 0.0;
+        let isPlusActive = false;
+        let pendingRequests = [];
+
+        function updateBalanceUI() {
+            document.getElementById("userCoins").innerText = userBalance.toLocaleString();
+        }
+
+        // Tangani bosib 0.5 coin olish
+        function clickCoin() {
+            userBalance += 0.5;
+            updateBalanceUI();
+        }
+
+        // Qulay Plus modalini ochish
+        function openPlusModal() {
+            if (isPlusActive) {
+                alert("Sizda Qulay Plus obunasi allaqachon faol!");
+                return;
+            }
+            document.getElementById("plusModal").style.display = "flex";
+        }
+
+        function closePlusModal() {
+            document.getElementById("plusModal").style.display = "none";
+        }
+
+        // Chekni yuborish va 1 minutlik taymerni boshlash
+        function submitPlusRequest() {
+            const username = document.getElementById("plusUsername").value.trim();
+            const fileInput = document.getElementById("receiptFile").files[0];
+
+            if (!username) {
+                alert("Iltimos, username yoki ID kiriting!");
+                return;
+            }
+            if (!fileInput) {
+                alert("Iltimos, to'lov cheki (screenshot) yuklang!");
+                return;
+            }
+
+            closePlusModal();
+
+            // Adminga so'rov qo'shish
+            let requestId = Date.now();
+            pendingRequests.push({ id: requestId, user: username });
+            updateAdminPanelRequests();
+
+            // 1 minutlik (60 soniya) taymer oynasini ochish
+            document.getElementById("timerModal").style.display = "flex";
+            let timeLeft = 60;
+            const timerDisplay = document.getElementById("countdownTimer");
+            const statusText = document.getElementById("timerStatusText");
+
+            let timerInterval = setInterval(() => {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                timerDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timerModal").style.display = "none";
+                    alert("Afsuski, admin vaqtida tasdiqlamadi yoki so'rov muddati tugadi. Qaytadan urinib ko'ring.");
+                } else if (!pendingRequests.some(r => r.id === requestId)) {
+                    // Admin tasdiqlasa ro'yxatdan o'chadi va obuna yoqiladi
+                    clearInterval(timerInterval);
+                    document.getElementById("timerModal").style.display = "none";
+                    activatePlusSuccess();
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        // Plus muvaffaqiyatli yoqilganda
+        function activatePlusSuccess() {
+            isPlusActive = true;
+            alert("🎉 Tabriklaymiz! Admin chekingizni tasdiqladi. Qulay Plus faollashdi! Endi har 8 soniyada balansingizga 100k Coin qo'shiladi.");
+            
+            // Har 8 soniyada 100k coin qo'shish sikli
+            setInterval(() => {
+                if (isPlusActive) {
+                    userBalance += 100000;
+                    updateBalanceUI();
+                }
+            }, 8000);
+        }
+
+        // Admin panelda kutilayotgan cheklarni ko'rsatish
+        function updateAdminPanelRequests() {
+            const container = document.getElementById("adminRequestsContainer");
+            document.getElementById("pendingCount").innerText = `${pendingRequests.length} ta`;
+
+            if (pendingRequests.length === 0) {
+                container.innerHTML = `<p style="color: #94a3b8;">Hozircha tasdiqlash uchun cheklar yo'q.</p>`;
+                return;
+            }
+
+            container.innerHTML = `<h4 style="color:#38bdf8; margin-bottom:10px;">Tasdiqlash kutilayotgan cheklar:</h4>`;
+            pendingRequests.forEach(req => {
+                container.innerHTML += `
+                    <div class="pending-box">
+                        <p>Foydalanuvchi: <b>${req.user}</b> (Qulay Plus 14k)</p>
+                        <button class="admin-action-btn" style="background:#10b981; padding:5px 15px; margin-top:8px;" onclick="adminApprove(${req.id})">Tasdiqlash</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Admin tasdiqlash tugmasi
+        function adminApprove(id) {
+            pendingRequests = pendingRequests.filter(r => r.id !== id);
+            updateAdminPanelRequests();
+            alert("Chek muvaffaqiyatli tasdiqlandi!");
+        }
+
+        // Shanba kuni random 500k sovg'a
+        function triggerSaturdayRandomGiveaway() {
+            userBalance += 500000;
+            updateBalanceUI();
+            alert("🎁 Shanba aksiya: Admin tomonidan Top o'yinchilar orasidan tasodifiy tanlanib, 500,000 Coin sovg'a berildi!");
+        }
+
+        const items = [
+            { 
+                id: 1, 
+                title: "Roblox 10,000 Robux", 
+                category: "roblox", 
+                price: "1,500,000 Coin", 
+                desc: "Roblox o'yini uchun rasmiy Robux logosi va to'plami.", 
+                img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Roblox_Logo_2022.svg", 
+                tag: "Roblox" 
+            },
+            { 
+                id: 2, 
+                title: "Roblox Mega 50,000 Robux", 
+                category: "roblox", 
+                price: "6,000,000 Coin", 
+                desc: "Eng mashhur Roblox VIP Robux paketi.", 
+                img: "https://upload.wikimedia.org/wikipedia/commons/7/76/Roblox_Studio_logo.svg", 
+                tag: "Bestseller" 
+            },
+            { 
+                id: 3, 
+                title: "PUBG Mobile 8,100 UC", 
+                category: "pubg", 
+                price: "2,000,000 Coin", 
+                desc: "PUBG Mobile hisobingiz uchun rasmiy UC va Royal Pass.", 
+                img: "https://upload.wikimedia.org/wikipedia/en/0/0e/PUBG_Mobile_App_Icon.png", 
+                tag: "PUBG UC" 
+            },
+            { 
+                id: 4, 
+                title: "Free Fire 10,600 Diamonds", 
+                category: "freefire", 
+                price: "1,200,000 Coin", 
+                desc: "Free Fire o'yini uchun rasmiy olmoslar to'plami.", 
+                img: "https://upload.wikimedia.org/wikipedia/en/9/93/Garena_Free_Fire_logo.png", 
+                tag: "Free Fire" 
+            },
+            { 
+                id: 5, 
+                title: "CS2 Legendary Knife Skin", 
+                category: "valve", 
+                price: "12,000,000 Coin", 
+                desc: "Counter-Strike 2 uchun noyob pichoq (Knife) teri.", 
+                img: "https://upload.wikimedia.org/wikipedia/commons/1/18/Counter-Strike_2_logo.svg", 
+                tag: "CS2 Skin" 
+            },
+            { 
+                id: 6, 
+                title: "Dota 2 Arcana Bundle", 
+                category: "valve", 
+                price: "9,500,000 Coin", 
+                desc: "Dota 2 qahramonlari uchun rasmiy Arcana to'plami.", 
+                img: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dota_2_logo.svg", 
+                tag: "Dota 2" 
+            }
+        ];
+
+        let selectedItem = null;
+
+        function renderStore(filter = 'all') {
+            const container = document.getElementById("storeContainer");
+            container.innerHTML = "";
+
+            const filtered = filter === 'all' ? items : items.filter(i => i.category === filter);
+
+            filtered.forEach(item => {
+                container.innerHTML += `
+                    <div class="item-card">
+                        <div class="item-img-container">
+                            <img src="${item.img}" class="item-img" alt="${item.title}">
+                        </div>
+                        <div class="item-body">
+                            <div class="item-tag">${item.tag}</div>
+                            <div class="item-title">${item.title}</div>
+                            <div class="item-desc">${item.desc}</div>
+                            <div class="item-price">${item.price}</div>
+                            <button class="buy-btn" onclick="openBuyModal('${item.title}', '${item.price}')">Sotib Olish</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.onload = function() {
+            renderStore('all');
+            updateBalanceUI();
+        };
+
+        function filterItems(cat) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderStore(cat);
+        }
+
+        function openBuyModal(title, price) {
+            selectedItem = title;
+            document.getElementById("modalItemTitle").innerText = title;
+            document.getElementById("modalItemPrice").innerText = price;
+            document.getElementById("buyModal").style.display = "flex";
+        }
+
+        function closeBuyModal() {
+            document.getElementById("buyModal").style.display = "none";
+        }
+
+        function confirmPurchase() {
+            const userId = document.getElementById("gameIdInput").value.trim();
+            if(!userId) {
+                alert("Iltimos, o'yin ID yoki Username kiriting!");
+                return;
+            }
+            alert(`Tabriklaymiz! "${selectedItem}" muvaffaqiyatli xarid qilindi va ID: ${userId} ga yuborildi.`);
+            closeBuyModal();
+            document.getElementById("gameIdInput").value = "";
+        }
+
+        function openAdminLogin() {
+            document.getElementById("adminLoginModal").style.display = "flex";
+        }
+
+        function closeAdminLogin() {
+            document.getElementById("adminLoginModal").style.display = "none";
+        }
+
+        function verifyAdminPassword() {
+            const pass = document.getElementById("adminPasswordInput").value.trim();
+            if (pass === "8990javohir") {
+                closeAdminLogin();
+                document.getElementById("adminPanel").style.display = "block";
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                alert("Admin paneliga xush kelibsiz! Parol to'g'ri (8990javohir).");
+            } else {
+                alert("Xato parol! Kirish rad etildi.");
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById("adminPanel").style.display = "none";
+            document.getElementById("adminPasswordInput").value = "";
+        }
+    </script>
+</body>
+</html>
